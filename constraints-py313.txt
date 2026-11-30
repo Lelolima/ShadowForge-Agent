@@ -64,7 +64,7 @@ rich==15.0.0
 ruamel.yaml==0.19.1
 ruff==0.17.6
 safety==3.2.3
-safety-schemas==0.0.21
+safety-schemas==0.0.22
 setuptools==84.2.1
 shellingham==1.5.4
 sortedcontainers==2.4.0
