@@ -11,7 +11,7 @@ annotated-types==0.8.0
 ast_serialize==0.13.1
 asyncio-throttle==1.0.2
 attrs==26.1.0
-Authlib==1.9.10
+Authlib==1.9.11
 bandit==1.9.4
 blake3==1.0.11
 certifi==2026.11.20
