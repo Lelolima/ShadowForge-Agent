@@ -21,7 +21,7 @@ charset-normalizer==3.5.2
 click==8.5.1
 colorama==0.4.6
 coverage==7.17.4
-cryptography==50.0.2
+cryptography==51.0.1
 distlib==0.4.4
 dparse==0.6.4
 filelock==4.3.0
