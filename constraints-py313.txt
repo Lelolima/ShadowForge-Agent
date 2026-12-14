@@ -62,7 +62,7 @@ PyYAML==6.0.4
 requests==2.34.2
 rich==15.0.0
 ruamel.yaml==0.19.1
-ruff==0.17.6
+ruff==0.17.7
 safety==3.2.3
 safety-schemas==0.0.21
 setuptools==84.2.1
