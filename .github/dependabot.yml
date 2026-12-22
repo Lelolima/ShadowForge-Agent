@@ -12,12 +12,16 @@ updates:
       - dependencies
       - security
     ignore:
-      # safety >= 3.3 (até a 3.8.1, a última em 2026-12-22) exige filelock<4.0, e as versões de filelock
-      # abaixo de 4.2.1 têm advisories abertos (o piso filelock>=4.2.1 está em requirements-dev.txt).
-      # O PR #21 (safety 3.8.1) não instala por esse conflito. REMOVER este ignore quando uma versão do
-      # safety aceitar filelock>=4.2.1 (confira requires_dist em https://pypi.org/pypi/safety/json).
+      # Fica em safety 3.2.3. Todas as versões posteriores (conferido no PyPI em 2026-12-22, até a 3.8.1)
+      # conflitam com as dependências atuais:
+      # - as 23 versões (3.2.4 a 3.8.1) fixam filelock<4 (~=3.12.2, ~=3.16.1 ou <4.0), e o piso
+      #   de segurança é filelock>=4.2.1 (requirements-dev.txt). Por isso o PR #21 (3.8.1) foi fechado;
+      # - 3.2.14 a 3.6.1 também exigem pydantic<2.10, e as constraints fixam
+      #   pydantic 2.14.4. Por isso o PR #38 (3.2.14) foi fechado.
+      # REMOVER este ignore quando uma versão do safety for compatível com filelock>=4.2.1 E com o pydantic
+      # atual (confira requires_dist em https://pypi.org/pypi/safety/json).
       - dependency-name: safety
-        versions: [">=3.3"]
+        versions: [">3.2.3"]
 
   - package-ecosystem: github-actions
     directory: /
