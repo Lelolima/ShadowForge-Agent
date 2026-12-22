@@ -17,7 +17,7 @@ blake3==1.0.11
 certifi==2026.11.20
 cffi==2.1.1
 cfgv==3.5.0
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
 click==8.5.1
 colorama==0.4.6
 coverage==7.17.4
