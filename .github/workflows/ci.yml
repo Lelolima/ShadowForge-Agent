@@ -26,6 +26,15 @@ jobs:
           cache: pip
       - name: Install tools
         run: python -m pip install -r requirements.txt -r requirements-dev.txt -c constraints-py313.txt
+      # Mantém válida a exceção do GHSA-rr9w-vmjp-9cg9 no pip-audit (veja o job de testes):
+      # falha se algum código Python rastreado mencionar PIL.ImageMath.
+      - name: "Guarda: ImageMath não utilizado (GHSA-rr9w-vmjp-9cg9)"
+        run: |
+          if git grep -nE '\bImageMath\b' -- '*.py'; then
+            echo "::error::ImageMath é afetado pelo GHSA-rr9w-vmjp-9cg9 (sem correção), ignorado no pip-audit só porque o projeto não o usa. Atualize o pillow para a versão corrigida e remova o --ignore-vuln antes de usar ImageMath."
+            exit 1
+          fi
+          echo "OK: nenhum uso de ImageMath"
       - name: Ruff (todas as regras do pyproject.toml)
         run: ruff check . --output-format github
       - name: Mypy (módulos centrais de segurança)
@@ -57,12 +66,18 @@ jobs:
         run: python tests/test_imports.py
       - name: Run tests
         run: pytest tests -q --cov --cov-report=term
+      # Exceção temporária e restrita a UM advisory (aprovada pelo dono em 2026-12-22):
+      # GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (pillow <= 13.0.0, moderada): SIGFPE em ImageMath ao dividir
+      # ou tirar módulo de INT32_MIN por -1. Não há versão corrigida no PyPI (13.0.0 é a última; a correção
+      # está no commit f1d7ae1 do upstream). O projeto não usa ImageMath, e o passo "Guarda: ImageMath não
+      # utilizado" do job Lint garante isso. REMOVER este --ignore-vuln quando o pillow publicar a versão
+      # corrigida (o Dependabot vai propor o bump) ou se ImageMath passar a ser necessário.
       - name: Dependency audit
         if: matrix.python-version == '3.13'
         run: |
           pip install pip-audit
-          pip-audit -r requirements.txt -r requirements-dev.txt
-          pip-audit -r constraints-py313.txt
+          pip-audit -r requirements.txt -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
+          pip-audit -r constraints-py313.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   build:
     name: Build package
